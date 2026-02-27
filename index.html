@@ -7,58 +7,65 @@
 
 <style>
 
-/* ---------- BACKGROUND ---------- */
 body{
-    margin:0;
-    overflow:hidden;
-    height:100vh;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#ffb6c1,#ffd6e7,#ffeef5);
+margin:0;
+overflow:hidden;
+height:100vh;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ffb6c1,#ffd6e7,#ffeef5);
 }
 
-/* ---------- MESSAGE ---------- */
+/* Message */
 .message{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    font-size:42px;
-    color:white;
-    text-align:center;
-    opacity:0;
-    text-shadow:0 0 25px white;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:40px;
+color:white;
+text-align:center;
+opacity:0;
+text-shadow:0 0 25px white;
 }
 
-/* ---------- BALLOONS ---------- */
+/* Balloons */
 .balloon{
-    position:absolute;
-    bottom:-120px;
-    font-size:45px;
-    animation: float linear infinite;
+position:absolute;
+bottom:-120px;
+font-size:45px;
+animation:float linear infinite;
 }
 
 @keyframes float{
-    from{transform:translateY(0);}
-    to{transform:translateY(-120vh);}
+from{transform:translateY(0);}
+to{transform:translateY(-120vh);}
 }
 
-/* ---------- SPARKLES ---------- */
+/* Sparkles */
 .spark{
-    position:absolute;
-    animation: fade 2s forwards;
+position:absolute;
+animation:fade 2s forwards;
 }
 
 @keyframes fade{
-    from{opacity:1;}
-    to{opacity:0;}
+from{opacity:1;}
+to{opacity:0;}
 }
 
-/* ---------- MUSIC PLAYER ---------- */
-.music{
-    position:absolute;
-    bottom:10px;
-    right:10px;
-    opacity:0.8;
+/* Start Button */
+#startBtn{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+padding:15px 30px;
+font-size:22px;
+border:none;
+border-radius:12px;
+background:white;
+color:#ff69b4;
+cursor:pointer;
+box-shadow:0 0 20px pink;
 }
 
 </style>
@@ -66,61 +73,72 @@ body{
 
 <body>
 
+<button id="startBtn">Open Surprise 🎁</button>
+
 <div id="msg" class="message"></div>
 
-<!-- Background Music -->
-<div class="music">
-<iframe width="250" height="140"
-src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&loop=1&playlist=VIDEO_ID"
-title="Kahel na Langit - Maki"
-frameborder="0"
+<!-- Music -->
+<iframe id="music"
+width="0"
+height="0"
 allow="autoplay">
 </iframe>
-</div>
 
 <script>
 
-/* ---------- BALLOONS ---------- */
+/* Balloons */
 function balloon(){
-    let b=document.createElement("div");
-    b.className="balloon";
-    b.innerHTML="🎈";
-    b.style.left=Math.random()*100+"%";
-    b.style.animationDuration=(6+Math.random()*4)+"s";
-    document.body.appendChild(b);
-    setTimeout(()=>b.remove(),10000);
+let b=document.createElement("div");
+b.className="balloon";
+b.innerHTML="🎈";
+b.style.left=Math.random()*100+"%";
+b.style.animationDuration=(6+Math.random()*4)+"s";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),10000);
 }
-setInterval(balloon,400);
 
-
-/* ---------- SPARKLES ---------- */
+/* Sparkles */
 function sparkle(){
-    let s=document.createElement("div");
-    s.className="spark";
-    s.innerHTML="✨";
-    s.style.left=Math.random()*100+"%";
-    s.style.top=Math.random()*100+"%";
-    document.body.appendChild(s);
-    setTimeout(()=>s.remove(),2000);
+let s=document.createElement("div");
+s.className="spark";
+s.innerHTML="✨";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
 }
-setInterval(sparkle,150);
 
-
-/* ---------- TYPING MESSAGE ---------- */
+/* Typing Message */
 let text="You are so cute, Alyssa 😊";
 let i=0;
 let msg=document.getElementById("msg");
 
 function typing(){
-    msg.style.opacity=1;
-    if(i<text.length){
-        msg.innerHTML+=text.charAt(i);
-        i++;
-        setTimeout(typing,90);
-    }
+msg.style.opacity=1;
+if(i<text.length){
+msg.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,90);
+}
 }
 
-setTimeout(typing,3000);
+/* Start Surprise */
+document.getElementById("startBtn").onclick=function(){
+
+/* MUSIC START */
+document.getElementById("music").src=
+"https://www.youtube.com/embed/VIDEO_ID?autoplay=1&loop=1&playlist=VIDEO_ID";
+
+/* Start animations */
+setInterval(balloon,400);
+setInterval(sparkle,150);
+
+/* Hide button */
+this.style.display="none";
+
+/* Show message */
+setTimeout(typing,2000);
+};
 
 </script>
 
